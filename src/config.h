@@ -1,33 +1,49 @@
 #pragma once
 #include <stdint.h>
-
+ 
 // Values marked TODO must match your robot.
 namespace cfg {
-// I2C addresses (check your wiring)
+ 
+// I2C addresses
 constexpr uint8_t MOTORON_ADDR  = 0x10;
-constexpr uint8_t TCA9534_ADDR  = 0x20;  // TODO
+constexpr uint8_t TCA9534_ADDR  = 0x20;
 constexpr uint8_t MAX11615_ADDR = 0x33;
 constexpr uint8_t BMI160_ADDR   = 0x68;  // TODO: 0x68 or 0x69
-
-// Pins (TODO: -1 means not set)
-constexpr int PIN_ENC_LEFT_A  = -1;
-constexpr int PIN_ENC_LEFT_B  = -1;
-constexpr int PIN_ENC_RIGHT_A = -1;
-constexpr int PIN_ENC_RIGHT_B = -1;
-constexpr int PIN_BUTTON      = -1;
-constexpr int PIN_LED         = -1;
-constexpr int PIN_BATTERY     = -1;
-
+ 
+// Motoron channels
+constexpr uint8_t MOTOR_LEFT  = 1;  // TODO: verify on robot
+constexpr uint8_t MOTOR_RIGHT = 2;  // TODO: verify on robot
+ 
+// XIAO pins (from schematic)
+constexpr int PIN_ENC_LEFT_A  = 0;
+constexpr int PIN_ENC_LEFT_B  = 1;
+constexpr int PIN_ENC_RIGHT_A = 2;
+constexpr int PIN_ENC_RIGHT_B = 3;
+constexpr int PIN_LED_GREEN   = 6;
+constexpr int PIN_LED_YELLOW  = 7;
+constexpr int PIN_LED_RED     = 8;
+constexpr int PIN_IMU_INT     = 9;
+constexpr int PIN_BATTERY     = 10;
+ 
+// IR sensors IR1..IR6: emitter = TCA9534 pin, receiver = MAX11615 input
+constexpr uint8_t IR_COUNT = 6;
+constexpr uint8_t IR_EMITTER_PIN[IR_COUNT] = {1, 2, 3, 4, 5, 6};
+constexpr uint8_t IR_ADC_CHANNEL[IR_COUNT] = {1, 2, 3, 4, 5, 6};
+ 
+// Battery sense: 100k over 33k
+constexpr float BATTERY_DIVIDER   = 133.0f / 33.0f;
+constexpr float BATTERY_MIN_VOLTS = 6.6f;  // 3.3 V per cell, two 1S cells
+ 
 // Dimensions
-constexpr uint8_t MAZE_SIZE       = 16;
-constexpr float   CELL_MM         = 180.0f;
-constexpr float   WHEEL_DIAM_MM   = 32.0f;   // TODO
-constexpr float   TICKS_PER_REV   = 360.0f;  // TODO
-
+constexpr uint8_t MAZE_SIZE     = 16;
+constexpr float   CELL_MM       = 180.0f;
+constexpr float   WHEEL_DIAM_MM = 32.0f;   // TODO
+constexpr float   TICKS_PER_REV = 360.0f;  // TODO: counts per wheel turn
+ 
 // Timing and limits
-constexpr float    CONTROL_DT_S        = 0.005f;
-constexpr uint32_t WATCHDOG_MS         = 250;
-constexpr float    BATTERY_MIN_VOLTS   = 6.6f;    // TODO
-constexpr float    MAX_SPEED_MM_S      = 300.0f;  // tune
-constexpr float    ACCEL_MM_S2         = 800.0f;  // tune
-}
+constexpr float    CONTROL_DT_S   = 0.005f;
+constexpr uint32_t WATCHDOG_MS    = 250;
+constexpr float    MAX_SPEED_MM_S = 300.0f;  // tune
+constexpr float    ACCEL_MM_S2    = 800.0f;  // tune
+ 
+}  // namespace cfg
