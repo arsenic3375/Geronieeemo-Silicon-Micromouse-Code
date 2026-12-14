@@ -29,7 +29,7 @@ Pid leftPid(1.0f, 2.0f, 0.0f, 300.0f);
 Pid rightPid(1.0f, 2.0f, 0.0f, 300.0f);
 Pid headingPid(6.0f, 0.0f, 0.1f, 150.0f);  // degrees -> mm/s
 
-int32_t lastLeft, lastRight;
+float lastLeft, lastRight;  // mm
 float travelled;  // mm since startMove()
 uint32_t lastUs;
 
@@ -46,7 +46,7 @@ float gridHeading() { return roundf(imuHeadingDeg() / 90.0f) * 90.0f; }
 
 void startMove() {
   encodersReset();
-  lastLeft = lastRight = 0;
+  lastLeft = lastRight = 0.0f;
   travelled = 0.0f;
   leftPid.reset();
   rightPid.reset();
@@ -67,11 +67,10 @@ float controlStep() {
 }
 
 void wheelSpeedControl(float leftTarget, float rightTarget, float dt) {
-  const float mmPerTick = 3.14159265f * cfg::WHEEL_DIAM_MM / cfg::TICKS_PER_REV;
-  int32_t l, r;
-  encodersRead(l, r);
-  float dl = (l - lastLeft) * mmPerTick;
-  float dr = (r - lastRight) * mmPerTick;
+  float l, r;
+  encodersReadMm(l, r);
+  float dl = l - lastLeft;
+  float dr = r - lastRight;
   lastLeft = l;
   lastRight = r;
   travelled += (dl + dr) * 0.5f;

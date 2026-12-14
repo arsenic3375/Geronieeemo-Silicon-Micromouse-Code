@@ -1,5 +1,6 @@
 #pragma once
 #include <stdint.h>
+#include <Arduino.h>
  
 // Values marked TODO must match your robot.
 namespace cfg {
@@ -15,15 +16,19 @@ constexpr uint8_t MOTOR_LEFT  = 1;  // TODO: verify on robot
 constexpr uint8_t MOTOR_RIGHT = 2;  // TODO: verify on robot
  
 // XIAO pins (from schematic)
-constexpr int PIN_ENC_LEFT_A  = 0;
-constexpr int PIN_ENC_LEFT_B  = 1;
-constexpr int PIN_ENC_RIGHT_A = 2;
-constexpr int PIN_ENC_RIGHT_B = 3;
-constexpr int PIN_LED_GREEN   = 6;
-constexpr int PIN_LED_YELLOW  = 7;
-constexpr int PIN_LED_RED     = 8;
-constexpr int PIN_IMU_INT     = 9;
-constexpr int PIN_BATTERY     = 10;
+constexpr int PIN_ENC_LEFT_A  = D0;
+constexpr int PIN_ENC_LEFT_B  = D1;
+constexpr int PIN_ENC_RIGHT_A = D2;
+constexpr int PIN_ENC_RIGHT_B = D3;
+constexpr int PIN_LED_GREEN   = D6;
+constexpr int PIN_LED_YELLOW  = D7;
+constexpr int PIN_LED_RED     = D8;
+constexpr int PIN_IMU_INT     = D9;
+constexpr int PIN_BATTERY     = D10;
+constexpr int PIN_I2C_SDA     = D4;
+constexpr int PIN_I2C_SCL     = D5;
+constexpr int PIN_BUTTON      = 0;   // BOOT button on the XIAO (GPIO0)
+constexpr uint32_t I2C_HZ     = 400000;
  
 // IR sensors IR1..IR6: emitter = TCA9534 pin, receiver = MAX11615 input
 constexpr uint8_t IR_COUNT = 6;
